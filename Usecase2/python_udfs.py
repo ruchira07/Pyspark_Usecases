@@ -27,3 +27,9 @@ df = spark.createDataFrame([(1,), (2,), (3,)], ["num"])
 
 df.withColumn("result", cube_udf("num")).show()
 
+#can also register udf to use in sql based sql based transformations
+
+spark.udf.register("cube_udf", cube_udf)
+
+df.createOrReplaceTempView("test_tbl")
+spark.sql("select num,cube_udf(num) as cube_of_num from test_tbl").show()
